@@ -1,0 +1,170 @@
+# =====================================================================
+#  Spring AI 프로젝트 .gitignore (Java/Kotlin, Gradle/Maven 공용)
+#
+#  이미 Git 이 추적 중인 파일은 .gitignore 에 추가해도 계속 추적됩니다.
+#  추적을 끊으려면 (작업 내용을 먼저 커밋한 뒤) 프로젝트 루트에서:
+#    git rm -r --cached .
+#    git add .
+#    git commit -m "chore: .gitignore 적용"
+#  ※ 파일이 디스크에서 지워지지는 않고, Git 추적만 해제됩니다.
+#  ※ 비밀키가 이미 커밋/푸시된 적이 있다면 이력에 남아 있으므로 키를 반드시 재발급하세요.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# 1. 빌드 및 의존성 산출물
+# ---------------------------------------------------------------------
+
+### Gradle ###
+.gradle/
+build/
+gradle-app.setting
+# Gradle Wrapper 는 누구나 같은 버전으로 빌드하도록 커밋해야 함
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+# 소스 안에 build 라는 이름의 패키지/폴더가 있으면 무시하지 않음
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### Maven ###
+target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+### Kotlin ###
+.kotlin/
+
+### Spring Initializr 기본 생성 파일 ###
+HELP.md
+
+
+# ---------------------------------------------------------------------
+# 2. IDE 및 에디터 설정
+# ---------------------------------------------------------------------
+
+### IntelliJ IDEA ###
+# (실행 설정·DB 접속 정보 등 개인 설정이 들어 있으므로 통째로 제외)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### VS Code (공유할 설정만 커밋) ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+### STS / Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### Claude Code 개인 설정 (공유 설정 .claude/settings.json 은 커밋 가능) ###
+.claude/settings.local.json
+
+### OS / 에디터 임시 파일 ###
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+
+# ---------------------------------------------------------------------
+# 3. 비밀키 및 환경변수 파일 (절대 커밋 금지)
+#    DB 비밀번호, ANTHROPIC_API_KEY, JWT_SECRET 등은 환경 변수나 아래 파일로만 관리
+# ---------------------------------------------------------------------
+
+### 환경변수 파일 (.env.example 은 키 이름만 적어 공유) ###
+.env
+.env.*
+!.env.example
+
+### 로컬 / 비밀 Spring 설정 파일 ###
+# (application.yaml 은 값을 ${환경변수} 로만 참조하므로 커밋 대상)
+**/application-secret.yml
+**/application-secret.yaml
+**/application-secret.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+**/application-*-secret.yml
+**/application-*-secret.yaml
+**/application-*-secret.properties
+
+### API 키 / 인증서 / 키스토어 ###
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+*.crt
+*.cer
+credentials.json
+secrets.json
+*-credentials.json
+service-account*.json
+
+
+# ---------------------------------------------------------------------
+# 4. Spring AI 및 로컬 개발 산출물
+#    data/, models/ 처럼 흔한 이름은 루트(/)에만 적용
+#    -> src/main/java/.../data 같은 소스 패키지가 실수로 무시되지 않게 함
+# ---------------------------------------------------------------------
+
+### 로컬 임베딩 / 벡터 스토어 / 로컬 DB 데이터 ###
+/data/
+/vector-store/
+/vectorstore/
+/chroma/
+/chroma-data/
+/qdrant_storage/
+/pgdata/
+/h2/
+*.mv.db
+*.trace.db
+
+### 로컬 모델 캐시 (Ollama, ONNX, HuggingFace 등) ###
+/models/
+/.cache/
+/model-cache/
+*.onnx
+*.gguf
+
+### 임시 업로드 / 임시 파일 ###
+/uploads/
+/upload/
+/tmp/
+/temp/
+
+### 로그 ###
+*.log
+logs/

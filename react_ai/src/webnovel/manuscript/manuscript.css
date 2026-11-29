@@ -1,0 +1,425 @@
+/* 스크리브너와 비슷한 구성: 회색 툴바 · 왼쪽 바인더 · 가운데 편집기 · 오른쪽 인스펙터 */
+.scriv {
+  --ms-chrome: #e6e6e8;
+  --ms-binder: #e9edf2;
+  --ms-desk: #d5d5d9;
+  --ms-select: #2f6fd6;
+  --ms-cork: #efe6d2;
+  --ms-card: #fffefb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--field);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+:root[data-theme='dark'] .scriv {
+  --ms-chrome: #3a3a3f;
+  --ms-binder: #30343a;
+  --ms-desk: #1e1e21;
+  --ms-select: #3b6fc4;
+  --ms-cork: #3a352c;
+  --ms-card: #45454a;
+}
+
+.container:has(.scriv) {
+  max-width: 1480px;
+  padding-top: 16px;
+}
+
+.ms-toolbar,
+.ms-formatbar,
+.ms-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--ms-chrome);
+  border-bottom: 1px solid var(--line);
+}
+
+.ms-formatbar {
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.ms-formatbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scriv .ms-formatbar select {
+  width: auto;
+  min-height: 32px;
+  padding: 2px 8px;
+}
+
+.ms-footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.ms-error {
+  margin: 0;
+}
+
+.ms-button,
+.ms-segment button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  background: var(--field);
+  white-space: nowrap;
+}
+
+.ms-button[aria-pressed='true'],
+.ms-segment button[aria-pressed='true'],
+.ms-button.ms-primary:enabled {
+  background: var(--ms-select);
+  border-color: var(--ms-select);
+  color: #fff;
+}
+
+.ms-button.ms-danger {
+  color: var(--danger);
+}
+
+.scriv button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ms-segment {
+  display: inline-flex;
+}
+
+.ms-segment button {
+  border-radius: 0;
+}
+
+.ms-segment button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.ms-segment button:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: 0;
+}
+
+.ms-columns {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 68vh;
+}
+
+.ms-columns.has-inspector {
+  grid-template-columns: 230px minmax(0, 1fr) 260px;
+}
+
+.ms-binder,
+.ms-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.ms-binder {
+  background: var(--ms-binder);
+  border-right: 1px solid var(--line);
+}
+
+.ms-inspector {
+  background: var(--ms-chrome);
+  border-left: 1px solid var(--line);
+}
+
+.ms-pane-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ms-tree,
+.ms-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-tree ul {
+  padding-left: 18px;
+}
+
+.ms-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ms-item:hover {
+  background: var(--paper-deep);
+}
+
+.ms-item.is-current {
+  background: var(--ms-select);
+  color: #fff;
+}
+
+.ms-folder {
+  font-weight: 700;
+}
+
+.ms-dirty {
+  margin-left: auto;
+  font-size: 10px;
+}
+
+.ms-add-folder,
+.ms-rename {
+  display: flex;
+  gap: 6px;
+}
+
+.ms-add-folder {
+  margin-top: auto;
+}
+
+.scriv .ms-add-folder input,
+.scriv .ms-rename input {
+  min-width: 0;
+  min-height: 32px;
+  padding: 2px 8px;
+}
+
+.ms-page-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background: var(--ms-desk);
+}
+
+.ms-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  padding: 32px 40px;
+  background: var(--field);
+  box-shadow: var(--shadow);
+}
+
+.ms-title-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.scriv input.ms-no {
+  width: 4ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.ms-no-unit {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.scriv input.ms-title {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.scriv textarea.ms-body {
+  flex: 1;
+  min-height: 55vh;
+  padding: 20px 12px;
+  border: 0;
+  background: transparent;
+  line-height: 1.9;
+  resize: vertical;
+}
+
+.scriv .ms-synopsis,
+.scriv .ms-notes {
+  resize: vertical;
+}
+
+.scriv .ms-synopsis {
+  min-height: 130px;
+  border-top: 4px solid var(--ms-select);
+  background: var(--ms-card);
+}
+
+.scriv .ms-notes {
+  flex: 1;
+  min-height: 200px;
+}
+
+.ms-cork {
+  padding: 20px;
+  background: var(--ms-cork);
+}
+
+.ms-cork-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ms-cork-head h1 {
+  font-size: 22px;
+}
+
+/* 메이슨리 그리드 */
+.ms-cards {
+  columns: 220px;
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-cards li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ms-card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ms-card strong {
+  padding-bottom: 6px;
+  border-bottom: 2px solid #d9534f;
+}
+
+.ms-card span {
+  white-space: pre-wrap;
+  color: var(--ink-soft);
+}
+
+.ms-card small {
+  margin-top: auto;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 960px) {
+  .ms-columns,
+  .ms-columns.has-inspector {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .ms-binder {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ms-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .ms-page-wrap {
+    padding: 8px;
+  }
+
+  .ms-page {
+    padding: 16px 12px;
+  }
+}
+
+/* AI 코칭 줄 */
+.ms-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--ms-chrome);
+  border-bottom: 1px solid var(--line);
+}
+
+.scriv .ms-ai input {
+  flex: 1 1 260px;
+  width: auto;
+  min-height: 32px;
+  padding: 2px 8px;
+}
+
+.ms-button.ms-ai-button:enabled {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #fff;
+}
+
+.ms-ai-status {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.scriv .ms-add-folder {
+  flex-wrap: wrap;
+}
+
+.scriv .ms-add-folder input {
+  flex: 1 1 100%;
+}
+
+.scriv .ms-add-folder select {
+  flex: 1;
+  width: auto;
+  min-height: 32px;
+  padding: 2px 6px;
+}
+
+.modal:has(.ms-preview) {
+  width: min(900px, calc(100% - 32px));
+}
+
+.ms-preview {
+  max-height: 65vh;
+  overflow: auto;
+}
