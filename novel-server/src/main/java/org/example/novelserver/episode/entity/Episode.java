@@ -46,7 +46,7 @@ public class Episode extends BaseTimeEntity {
     @Column(nullable = false, length = 200)
     private String title;
 
-    @Column(nullable = false, columnDefinition = "MEDIUMTEXT")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
     @Builder

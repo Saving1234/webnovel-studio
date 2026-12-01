@@ -2,15 +2,23 @@ spring:
   application:
     name: novel-server
 
-  # ---------------- MySQL 연결 (환경 변수) ----------------
-  # DB_URL      : 없으면 localhost:3306/novel-db 사용 (DB 가 없으면 자동 생성)
-  # DB_USERNAME : 필수
+  # ---------------- 환경 변수 파일 (.env) ----------------
+  # OS 환경 변수 / IntelliJ 실행 설정에 값이 없으면 프로젝트 루트의 .env 파일에서 읽음
+  # (.env 는 .gitignore 대상, 키 목록은 .env.example 참고. 파일이 없어도 에러 아님)
+  config:
+    import: optional:file:.env[.properties]
+
+  # ---------------- PostgreSQL 연결 (환경 변수) ----------------
+  # DB_URL      : 필수
+  #               Supabase 예) jdbc:postgresql://aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres
+  #               로컬 예)     jdbc:postgresql://localhost:5432/novel-db (먼저 CREATE DATABASE "novel-db"; 실행)
+  # DB_USERNAME : 필수 (Supabase pooler 는 postgres.<프로젝트ref> 형식)
   # DB_PASSWORD : 필수
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
 
   # ---------------- 스키마 초기화 (db/schema.sql) ----------------
   # 테이블은 schema.sql 이 만들고(CREATE TABLE IF NOT EXISTS),

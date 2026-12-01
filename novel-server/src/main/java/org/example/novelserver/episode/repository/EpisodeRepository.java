@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface EpisodeRepository extends JpaRepository<Episode, Long> {
 
-    /** 회차 목록: 원고 본문(MEDIUMTEXT)은 읽지 않도록 필요한 컬럼만 조회 */
+    /** 회차 목록: 원고 본문(TEXT)은 읽지 않도록 필요한 컬럼만 조회 */
     @Query("""
             select new org.example.novelserver.episode.dto.EpisodeSummaryResponse(
                 e.id, e.episodeNo, e.title, e.createdAt, e.updatedAt)
