@@ -168,3 +168,6 @@ service-account*.json
 ### 로그 ###
 *.log
 logs/
+
+### 집필 규칙 파일 (개인 작업 규칙, classpath:prompts/episode/rule.md) ###
+src/main/resources/prompts/episode/rule.md

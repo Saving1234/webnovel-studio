@@ -8,8 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-dist-ssr
+/dist
+/dist-ssr
 *.local
 
 # Editor directories and files
@@ -35,8 +35,8 @@ dist-ssr
 *.pfx
 
 # 빌드 결과, 캐시, 테스트 커버리지
-build
-coverage
+/build
+/coverage
 .vite
 .eslintcache
 *.tsbuildinfo

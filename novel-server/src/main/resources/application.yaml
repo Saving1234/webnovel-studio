@@ -9,10 +9,9 @@ spring:
     import: optional:file:.env[.properties]
 
   # ---------------- PostgreSQL 연결 (환경 변수) ----------------
-  # DB_URL      : 필수
-  #               Supabase 예) jdbc:postgresql://aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres
-  #               로컬 예)     jdbc:postgresql://localhost:5432/novel-db (먼저 CREATE DATABASE "novel-db"; 실행)
-  # DB_USERNAME : 필수 (Supabase pooler 는 postgres.<프로젝트ref> 형식)
+  # DB_URL      : 필수, 형식 jdbc:postgresql://<호스트>:<포트>/<DB이름>
+  #               예) jdbc:postgresql://localhost:5432/novel-db (먼저 CREATE DATABASE "novel-db"; 실행)
+  # DB_USERNAME : 필수
   # DB_PASSWORD : 필수
   datasource:
     url: ${DB_URL}
